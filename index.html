@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAlpha AI Chatbot</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 420px;
+            height: 600px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: #075bdb;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h2 {
+            margin-bottom: 5px;
+        }
+
+        .status {
+            font-size: 13px;
+            color: #d5e5ff;
+        }
+
+        #chat-box {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f4f6fa;
+        }
+
+        .message {
+            padding: 11px 14px;
+            margin: 10px 0;
+            border-radius: 12px;
+            max-width: 85%;
+            line-height: 1.5;
+            font-size: 14px;
+            word-wrap: break-word;
+        }
+
+        .bot {
+            background: #e1eaff;
+            color: #172b4d;
+            align-self: flex-start;
+        }
+
+        .user {
+            background: #075bdb;
+            color: white;
+            margin-left: auto;
+        }
+
+        .input-area {
+            display: flex;
+            padding: 12px;
+            gap: 8px;
+            border-top: 1px solid #ddd;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            min-width: 0;
+        }
+
+        button {
+            padding: 12px 17px;
+            border: none;
+            background: #075bdb;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0646a8;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 8px;
+            font-size: 11px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="header">
+        <h2>🤖 CodeAlpha Chatbot</h2>
+        <p class="status">● Online Assistant</p>
+    </div>
+
+    <div id="chat-box">
+        <div class="message bot">
+            Hello! 👋 Welcome to CodeAlpha Chatbot.
+            <br>How can I help you today?
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input
+            type="text"
+            id="user-input"
+            placeholder="Type your message..."
+            onkeydown="handleEnter(event)"
+        >
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <div class="footer">
+        Developed for CodeAlpha Cloud Computing Internship
+    </div>
+
+</div>
+
+<script>
+
+    function getBotResponse(message) {
+
+        let text = message.toLowerCase().trim();
+
+        if (text.includes("hello") || text.includes("hi")) {
+            return "Hello! Welcome. How can I help you?";
+        }
+
+        else if (text.includes("your name") || text.includes("who are you")) {
+            return "I am CodeAlpha AI Chatbot, your virtual assistant.";
+        }
+
+        else if (text.includes("codealpha")) {
+            return "CodeAlpha is a software development company.";
+        }
+
+        else if (text.includes("internship")) {
+            return "Welcome! This chatbot is created as a Cloud Computing Internship project.";
+        }
+
+        else if (text.includes("project")) {
+            return "This project demonstrates a simple website-based chatbot using HTML, CSS and JavaScript.";
+        }
+
+        else if (text.includes("help")) {
+            return "You can ask me about CodeAlpha, internship, projects or my name.";
+        }
+
+        else if (text.includes("thank")) {
+            return "You're welcome! Have a great day!";
+        }
+
+        else if (text.includes("bye")) {
+            return "Goodbye! Thank you for visiting.";
+        }
+
+        else {
+            return "Sorry, I don't understand that question. Please try asking about CodeAlpha, internship or projects.";
+        }
+    }
+
+    function addMessage(message, className) {
+
+        let chatBox = document.getElementById("chat-box");
+
+        let messageDiv = document.createElement("div");
+
+        messageDiv.className = "message " + className;
+
+        messageDiv.textContent = message;
+
+        chatBox.appendChild(messageDiv);
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function sendMessage() {
+
+        let input = document.getElementById("user-input");
+
+        let message = input.value.trim();
+
+        if (message === "") {
+            return;
+        }
+
+        addMessage(message, "user");
+
+        input.value = "";
+
+        setTimeout(function() {
+
+            let response = getBotResponse(message);
+
+            addMessage(response, "bot");
+
+        }, 500);
+    }
+
+    function handleEnter(event) {
+
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    }
+
+</script>
+
+</body>
+</html>
